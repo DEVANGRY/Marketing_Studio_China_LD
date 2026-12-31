@@ -172,13 +172,20 @@ export const STORY_STEPS: StoryStep[] = [
   },
 ];
 
+export interface AgentTaskItem {
+  label: string;
+  detail: string;
+}
+
 export interface AgentStop {
   id: 'agent1' | 'agent2' | 'agent3';
   stepNumber: string;
   name: string;
-  role: string;
+  shortTask: string;
+  ioFlow: string;
+  gateShort: string;
   gateName: string;
-  aiHelps: string[];
+  tasks: AgentTaskItem[];
   humanDecides: string;
   honestyTag?: string;
 }
@@ -191,45 +198,78 @@ export const AGENT_STOPS: AgentStop[] = [
     id: 'agent1',
     stepNumber: '01',
     name: 'Agent 1 · Phân tích',
-    role: 'Giải phẫu nguồn & gắn mốc bằng chứng',
+    shortTask: 'Tách lời & gắn mốc nguồn',
+    ioFlow: 'Video nguồn → Phiếu bằng chứng',
+    gateShort: 'Gate 1 · Chọn góc',
     gateName: 'Gate 1 · Chọn góc tiếp cận',
-    aiHelps: [
-      'Tách transcript theo mốc giây và dịch đối chiếu sang tiếng Việt.',
-      'Gắn bằng chứng nguồn ở cấp nhận định, tách rõ dữ kiện đã thấy và ý chưa xác minh.',
-      'Gợi ý 2–3 góc tiếp cận sát công việc của marketer và chủ shop Việt.',
+    tasks: [
+      {
+        label: 'Dịch đối chiếu theo giây',
+        detail: 'Tách transcript từng đoạn kèm bản dịch tiếng Việt song song.',
+      },
+      {
+        label: 'Phân loại mức bằng chứng',
+        detail: 'Tách rõ dữ kiện thấy trong video và chi tiết chưa xác minh.',
+      },
+      {
+        label: 'Gợi ý 2–3 góc Việt',
+        detail: 'Đề xuất hướng kể sát việc của marketer và chủ shop.',
+      },
     ],
     humanDecides:
-      'Bạn kiểm tra công cụ có dùng thật được ở Việt Nam không, chọn một góc phù hợp hoặc loại bỏ video nếu nguồn không đủ tin cậy.',
-    honestyTag: 'Đã chạy thật trong pipeline CLI · Giao diện web đang ở giai đoạn prototype',
+      'Bạn kiểm tra công cụ có dùng thật được ở Việt Nam không, chọn một góc hoặc bỏ qua video.',
+    honestyTag: 'Đã chạy thật qua CLI · Giao diện web đang ở giai đoạn prototype',
   },
   {
     id: 'agent2',
     stepNumber: '02',
     name: 'Agent 2 · Viết kịch bản',
-    role: 'Bản địa hóa lời thoại & gợi ý điểm cần rà',
+    shortTask: 'Viết lời Việt & rà rủi ro',
+    ioFlow: 'Góc đã chọn → Kịch bản nháp',
+    gateShort: 'Gate 2 · Chốt lời',
     gateName: 'Gate 2 · Sửa, đọc thử & chốt lời',
-    aiHelps: [
-      'Viết bản nháp lời thoại tiếng Việt tự nhiên theo giọng kênh, gắn lại mốc nguồn từng đoạn.',
-      'Gắn cảnh báo biên tập cho các cụm dễ phóng đại (như “tự động 100%”).',
-      'Giữ trọn lịch sử bản nháp (v1, v2) khi bạn yêu cầu viết lại.',
+    tasks: [
+      {
+        label: 'Bản địa hóa đúng giọng kênh',
+        detail: 'Viết nháp lời thoại tự nhiên, giữ nguyên mốc nguồn từng đoạn.',
+      },
+      {
+        label: 'Gắn cờ câu dễ phóng đại',
+        detail: 'Đánh dấu các cụm rủi ro (như “tự động 100%”) để bạn tự rà.',
+      },
+      {
+        label: 'Lưu lịch sử v1, v2',
+        detail: 'Giữ bản nháp cũ để so sánh và khôi phục khi yêu cầu viết lại.',
+      },
     ],
     humanDecides:
-      'Bạn chỉnh lại khẩu khí, tự đọc thành tiếng bấm giờ thực tế, xử lý các cảnh báo mức cao và bấm chốt lời trước khi dựng cảnh.',
-    honestyTag: 'Đã chạy thật trong pipeline CLI · Trình biên tập web đang ở bản W1.1',
+      'Bạn chỉnh khẩu khí, đọc thành tiếng bấm giờ thực tế và xử lý cảnh báo trước khi chốt.',
+    honestyTag: 'Đã chạy thật qua CLI · Trình biên tập web đang ở bản W1.1',
   },
   {
     id: 'agent3',
     stepNumber: '03',
     name: 'Agent 3 · Sản xuất',
-    role: 'Storyboard, clip Motion 9:16 & phiếu quay',
+    shortTask: 'Dựng clip 9:16 & phiếu quay',
+    ioFlow: 'Kịch bản chốt → Clip MP4 + Phiếu quay',
+    gateShort: 'Gate 3 · Duyệt cuối',
     gateName: 'Gate 3 · Kiểm tra bản dựng cuối',
-    aiHelps: [
-      'Chuyển kịch bản đã chốt thành danh sách cảnh: tách rõ cảnh AUTO và cảnh HUMAN.',
-      'Render các clip Motion dọc 1080×1920 (30fps) bằng Remotion kèm kiểm tra ffprobe.',
-      'Xuất phiếu quay chi tiết cho từng cảnh cần thao tác màn hình thật.',
+    tasks: [
+      {
+        label: 'Tách cảnh AUTO & HUMAN',
+        detail: 'Phân rõ cảnh nào render hoạt cảnh, cảnh nào bắt buộc quay thật.',
+      },
+      {
+        label: 'Render Motion 1080×1920',
+        detail: 'Xuất clip Pixel Art 30fps bằng Remotion kèm kiểm tra ffprobe.',
+      },
+      {
+        label: 'Xuất phiếu quay màn hình',
+        detail: 'Liệt kê từng bước quay thật cho các cảnh chứng minh thao tác.',
+      },
     ],
     humanDecides:
-      'Gate 3 là bước kiểm tra bắt buộc của con người: bạn tự thu âm, quay cảnh màn hình thật, ghép phụ đề trong CapCut và kiểm duyệt bản cuối trước khi đăng.',
+      'Gate 3 là bước kiểm tra bắt buộc của con người: bạn thu âm, quay cảnh thật, ghép CapCut và duyệt cuối trước khi đăng.',
     honestyTag: 'Render Motion cục bộ đã kiểm chứng trên r004 · Không tự đăng TikTok',
   },
 ];

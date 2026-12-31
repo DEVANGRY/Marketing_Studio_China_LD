@@ -30,7 +30,7 @@ describe('Full Marketing Agent Landing Page (S00 – S06)', () => {
     const tab3 = screen.getByRole('tab', { name: /Agent 3 · Sản xuất/i });
 
     fireEvent.keyDown(tab1, { key: 'ArrowRight' });
-    expect(screen.getAllByText(/Gate 2 · Sửa, đọc thử & chốt lời/i).length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByText(/Gate 2 · Sửa, đọc thử & chốt lời/i)).toBeTruthy();
 
     fireEvent.click(tab3);
     expect(screen.getByText(/Gate 3 là bước kiểm tra bắt buộc của con người/i)).toBeTruthy();

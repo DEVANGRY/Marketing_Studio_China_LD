@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Maximize2 } from 'lucide-react';
+import { ArrowRight, Check, Maximize2, ShieldCheck } from 'lucide-react';
 import { AGENT_STOPS, type AgentStop } from '../content/vi';
+import { AgentPixelIcon } from '../ui/AgentPixelIcon';
 import { ImageLightbox, type LightboxImage } from '../ui/ImageLightbox';
 
 const AGENT_SHOTS: Record<
@@ -8,28 +9,28 @@ const AGENT_SHOTS: Record<
   { windowTitle: string; src: string; alt: string; caption: string }
 > = {
   agent1: {
-    windowTitle: 'Web Studio · Đối chiếu video nguồn & trích dẫn seg_001',
+    windowTitle: 'Web Studio · Đối chiếu nguồn & seg_001',
     src: '/showcase/studio-script-editor.webp',
     alt: 'Giao diện Web Studio hiển thị video nguồn 9:16 song song với lời thoại và bằng chứng đoạn seg_001',
-    caption: 'Agent 1 tách transcript và gắn mốc nguồn; bạn xem trực tiếp bên cạnh video để chọn góc ở Gate 1.',
+    caption: 'Agent 1 tách transcript và gắn mốc nguồn; bạn xem cạnh video để chọn góc ở Gate 1.',
   },
   agent2: {
-    windowTitle: 'Web Studio · Rà rủi ro biên tập & cổng chặn Gate 2',
+    windowTitle: 'Web Studio · Rà rủi ro & cổng Gate 2',
     src: '/showcase/studio-gate2-risk.webp',
     alt: 'Giao diện Gate 2 Web Studio hiển thị cảnh báo rủi ro mức cao chặn nút duyệt cho đến khi biên tập viên sửa câu',
-    caption: 'Agent 2 viết nháp Việt và gắn cảnh báo phóng đại; Gate 2 buộc sửa lời thực tế và bấm giờ đọc trước khi chốt.',
+    caption: 'Agent 2 viết nháp Việt và gắn cờ phóng đại; Gate 2 buộc sửa lời thực tế và bấm giờ đọc.',
   },
   agent3: {
-    windowTitle: 'Web Studio · Motion Studio 9:16 & Thanh độ phủ 55/60s',
+    windowTitle: 'Web Studio · Motion 9:16 & Thanh độ phủ',
     src: '/showcase/studio-motion-workflow.webp',
     alt: 'Giao diện Motion Studio chạy hoạt cảnh Pixel Art bằng Remotion Player cùng thanh độ phủ 55/60s và 47,5/60s',
-    caption: 'Agent 3 xuất storyboard, clip Motion 1080×1920 bằng Remotion và phiếu quay cho các cảnh HUMAN ở Gate 3.',
+    caption: 'Agent 3 dựng clip Motion 1080×1920 bằng Remotion và tách phiếu quay cho cảnh HUMAN.',
   },
 };
 
 /**
- * S03 · Production Rail with 3 Stops: 3 AI Agents + 3 Human Decision Gates,
- * backed by real Web Studio screenshots with click-to-zoom.
+ * S03 · Visual 3-Agent Pipeline with custom Pixel-Art Agent Avatars,
+ * luminous flow connectors, scannable task chips, and real Web Studio screenshots.
  */
 export const AgentsGatesSection: React.FC = () => {
   const [selectedId, setSelectedId] = useState<AgentStop['id']>('agent1');
@@ -55,54 +56,76 @@ export const AgentsGatesSection: React.FC = () => {
     >
       <div className="lp-container">
         <div className="lp-eyebrow">
-          <span>S03 · PHÂN VAI RÕ RÀNG</span>
+          <span>S03 · BỘ BA AGENT CHUYÊN BIỆT</span>
         </div>
         <h2 id="agents-heading" className="lp-h2">
-          Ba Agent tăng tốc phần lặp lại.
+          Ba Agent, ba việc rõ ràng.
           <br />
-          Ba điểm dừng giữ quyền quyết định ở bạn.
+          <span className="lp-h2--luminous">Ba cổng dừng ở tay bạn.</span>
         </h2>
-        <p className="lp-lead">
-          AI không tự chốt nội dung hay tự đăng bài. Mọi bước chuyển giao đều có cổng duyệt rõ ràng
-          để bạn kiểm chứng dữ kiện, giữ giọng kênh và đảm bảo cảnh demo là thật.
+        <p className="lp-lead" style={{ maxWidth: 600 }}>
+          Mỗi Agent xử lý một khâu lặp lại — chỉ đi tiếp khi bạn duyệt qua cổng kiểm tra tương ứng.
         </p>
 
-        {/* 3-Stop Production Rail Tablist */}
-        <div className="agents-rail" role="tablist" aria-label="Ba Agent và ba cổng duyệt">
+        {/* Visual 3-Agent Connected Pipeline Rail */}
+        <div className="agents-pipeline" role="tablist" aria-label="Ba Agent và ba cổng duyệt">
           {AGENT_STOPS.map((stop, idx) => {
             const selected = stop.id === active.id;
             return (
-              <button
-                key={stop.id}
-                type="button"
-                role="tab"
-                id={`tab-${stop.id}`}
-                aria-selected={selected}
-                aria-controls={`panel-${stop.id}`}
-                onClick={() => setSelectedId(stop.id)}
-                onKeyDown={(e) => handleKeyDown(e, idx)}
-                className="agent-tab"
-              >
-                <div className="agent-tab__top">
-                  <span>TRẠM {stop.stepNumber}</span>
-                  <span>{selected ? 'ĐANG XEM' : 'CHỌN'}</span>
-                </div>
-                <div className="agent-tab__title">{stop.name}</div>
-                <div style={{ fontSize: 13 }}>{stop.role}</div>
-                <div className="agent-tab__gate">{stop.gateName}</div>
-              </button>
+              <React.Fragment key={stop.id}>
+                <button
+                  type="button"
+                  role="tab"
+                  id={`tab-${stop.id}`}
+                  aria-selected={selected}
+                  aria-controls={`panel-${stop.id}`}
+                  onClick={() => setSelectedId(stop.id)}
+                  onKeyDown={(e) => handleKeyDown(e, idx)}
+                  className="agent-node"
+                >
+                  <div className="agent-node__head">
+                    <div className={`agent-avatar ${selected ? 'agent-avatar--active' : ''}`}>
+                      <AgentPixelIcon agentId={stop.id} active={selected} size={32} />
+                    </div>
+                    <div className="agent-node__status">
+                      <span
+                        className={`agent-live-dot ${selected ? 'agent-live-dot--active' : ''}`}
+                        aria-hidden="true"
+                      />
+                      <span className="tabular">{stop.stepNumber}</span>
+                    </div>
+                  </div>
+
+                  <div className="agent-node__title">{stop.name}</div>
+                  <div className="agent-node__task">{stop.shortTask}</div>
+
+                  <div className="agent-node__gate-pill">
+                    <ShieldCheck size={13} aria-hidden="true" />
+                    <span>{stop.gateShort}</span>
+                  </div>
+                </button>
+
+                {idx < AGENT_STOPS.length - 1 ? (
+                  <div className="agent-connector" aria-hidden="true">
+                    <span className="agent-connector__line">
+                      <span className="agent-connector__pulse" />
+                    </span>
+                    <ArrowRight size={14} className="agent-connector__arrow" />
+                  </div>
+                ) : null}
+              </React.Fragment>
             );
           })}
         </div>
 
-        {/* Active Agent Real Studio Screenshot + AI vs Human Decision Split */}
+        {/* Active Agent Detail Stage: Real Web Studio Screen + Scannable Task Chips + Human Gate */}
         <div
           id={`panel-${active.id}`}
           role="tabpanel"
           aria-labelledby={`tab-${active.id}`}
           className="lp-card agent-stage"
         >
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <button
               type="button"
               className="studio-shot-btn"
@@ -137,30 +160,38 @@ export const AgentsGatesSection: React.FC = () => {
           </div>
 
           <div className="agent-columns">
-            <div>
-              <div
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 6,
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: 12,
-                  color: 'var(--a-mint)',
-                  fontWeight: 700,
-                }}
-              >
-                <CheckCircle2 size={14} aria-hidden="true" />
-                VIỆC AI HỖ TRỢ
+            {/* Compact Agent Identity + Input -> Output Flow Pill */}
+            <div className="agent-stage-head">
+              <div className="agent-avatar agent-avatar--sm agent-avatar--active">
+                <AgentPixelIcon agentId={active.id} active size={22} />
               </div>
-              <ul className="agent-list">
-                {active.aiHelps.map((point, i) => (
-                  <li key={i}>{point}</li>
-                ))}
-              </ul>
+              <div style={{ minWidth: 0 }}>
+                <div className="agent-stage-head__name">{active.name}</div>
+                <div className="agent-stage-head__io">{active.ioFlow}</div>
+              </div>
             </div>
 
+            {/* 3 Clean Scannable Task Rows (no dense bullet wall) */}
+            <div className="agent-task-grid">
+              {active.tasks.map((task) => (
+                <div key={task.label} className="agent-task-row">
+                  <span className="agent-task-row__icon" aria-hidden="true">
+                    <Check size={13} />
+                  </span>
+                  <div style={{ minWidth: 0 }}>
+                    <div className="agent-task-row__label">{task.label}</div>
+                    <div className="agent-task-row__detail">{task.detail}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Human Decision Gate Card */}
             <div className="agent-gate-card">
-              <div className="agent-gate-card__title">{active.gateName}</div>
+              <div className="agent-gate-card__title">
+                <ShieldCheck size={14} aria-hidden="true" />
+                <span>{active.gateName}</span>
+              </div>
               <p className="agent-gate-card__body">{active.humanDecides}</p>
             </div>
           </div>

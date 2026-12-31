@@ -364,111 +364,310 @@
   background: rgba(44, 34, 19, 0.34);
 }
 
-/* ==========================================================================
-   S03 · Three Agents & Three Human Gates (Production Rail)
-   ========================================================================== */
-.agents-rail {
-  margin-top: 44px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+.lp-h2--luminous {
+  background: linear-gradient(96deg, #87ffcc, #61e7ef 52%, #98bcff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.agent-tab {
+/* ==========================================================================
+   S03 · Visual 3-Agent Connected Pipeline & Pixel-Art Avatars
+   ========================================================================== */
+.agents-pipeline {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr) 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 0;
+}
+
+.agent-node {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
   padding: 20px 22px;
-  border-radius: 14px;
+  border-radius: 16px;
   border: 1px solid var(--a-border);
-  background: rgba(17, 36, 53, 0.45);
+  background: rgba(15, 33, 50, 0.56);
   color: var(--a-text-muted);
   text-align: left;
   cursor: pointer;
-  transition: border-color 180ms var(--ease-out), background 180ms var(--ease-out),
-    transform 180ms var(--ease-out);
+  overflow: hidden;
+  transition: border-color 220ms var(--ease-out), background 220ms var(--ease-out),
+    transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
 }
 
-.agent-tab:hover {
+.agent-node::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--a-mint), #61e7ef, transparent);
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out);
+}
+
+.agent-node:hover {
   border-color: var(--a-border-strong);
   color: var(--a-text);
+  transform: translateY(-2px);
 }
 
-.agent-tab[aria-selected='true'] {
-  border-color: var(--a-mint);
-  background: linear-gradient(135deg, rgba(22, 57, 72, 0.92), rgba(14, 32, 48, 0.96));
+.agent-node[aria-selected='true'] {
+  border-color: rgba(121, 242, 206, 0.72);
+  background:
+    radial-gradient(95% 80% at 15% 0%, rgba(28, 125, 138, 0.28), transparent 68%),
+    linear-gradient(145deg, rgba(20, 52, 68, 0.94), rgba(11, 27, 43, 0.96));
   color: var(--a-text);
-  box-shadow: 0 12px 30px rgba(3, 12, 24, 0.38), inset 0 1px rgba(121, 242, 206, 0.3);
+  box-shadow: 0 16px 36px rgba(3, 12, 24, 0.45), 0 0 0 1px rgba(121, 242, 206, 0.16);
 }
 
-.agent-tab__top {
+.agent-node[aria-selected='true']::after {
+  opacity: 1;
+}
+
+.agent-node__head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+}
+
+.agent-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--a-border-strong);
+  background: rgba(8, 19, 34, 0.9);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+}
+
+.agent-avatar--sm {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+}
+
+.agent-avatar--active {
+  border-color: rgba(121, 242, 206, 0.65);
+  background: radial-gradient(circle at 50% 35%, rgba(24, 86, 102, 0.55), rgba(8, 19, 34, 0.95));
+  box-shadow: 0 0 18px rgba(121, 242, 206, 0.24);
+}
+
+.agent-node__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-family: var(--font-mono);
   font-size: 12px;
+  font-weight: 700;
+  color: var(--a-text-muted);
+}
+
+.agent-node[aria-selected='true'] .agent-node__status {
   color: var(--a-mint);
 }
 
-.agent-tab__title {
+.agent-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(143, 179, 201, 0.4);
+}
+
+.agent-live-dot--active {
+  background: var(--a-mint);
+  box-shadow: 0 0 0 0 rgba(121, 242, 206, 0.6);
+  animation: agent-breathe 2.4s ease-in-out infinite;
+}
+
+.agent-pixel-svg--active .agent-pixel-cursor {
+  animation: agent-cursor-pulse 1.4s steps(2, start) infinite;
+}
+
+@keyframes agent-breathe {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(121, 242, 206, 0.55);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(121, 242, 206, 0);
+    opacity: 0.72;
+  }
+}
+
+@keyframes agent-cursor-pulse {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.2; }
+}
+
+.agent-node__title {
   font-size: 18px;
   font-weight: 700;
+  letter-spacing: -0.015em;
   color: inherit;
 }
 
-.agent-tab__gate {
-  font-size: 13px;
-  color: var(--a-amber);
+.agent-node__task {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--a-text-muted);
+}
+
+.agent-node[aria-selected='true'] .agent-node__task {
+  color: #cbe3f4;
+}
+
+.agent-node__gate-pill {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 195, 115, 0.32);
+  background: rgba(255, 195, 115, 0.08);
+  font-family: var(--font-mono);
+  font-size: 11px;
   font-weight: 600;
+  color: var(--a-amber);
+}
+
+/* Luminous Connector Between Agents */
+.agent-connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  color: rgba(121, 242, 206, 0.65);
+}
+
+.agent-connector__line {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(121, 242, 206, 0.22);
+  overflow: hidden;
+}
+
+.agent-connector__pulse {
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--a-mint), transparent);
+  animation: agent-flow 2.8s ease-in-out infinite;
+}
+
+.agent-connector__arrow {
+  flex-shrink: 0;
+  margin-left: -3px;
+}
+
+@keyframes agent-flow {
+  0% { left: -45%; }
+  100% { left: 105%; }
 }
 
 .agent-stage {
-  margin-top: 20px;
-  padding: 32px;
+  margin-top: 22px;
+  padding: 28px;
   display: grid;
   grid-template-columns: minmax(0, 6.2fr) minmax(0, 5.8fr);
-  gap: 36px;
+  gap: 32px;
   align-items: center;
-}
-
-.agent-visual {
-  min-height: 290px;
-  padding: 22px;
-  border-radius: 14px;
-  border: 1px solid var(--a-border);
-  background: rgba(8, 19, 34, 0.88);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
 }
 
 .agent-columns {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
-.agent-list {
-  margin: 10px 0 0;
-  padding-left: 18px;
+.agent-stage-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(185, 234, 255, 0.12);
+}
+
+.agent-stage-head__name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--a-text);
+}
+
+.agent-stage-head__io {
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--a-mint);
+}
+
+.agent-task-grid {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  font-size: 15px;
-  line-height: 1.55;
+  gap: 10px;
+}
+
+.agent-task-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(185, 234, 255, 0.1);
+  background: rgba(8, 19, 34, 0.62);
+}
+
+.agent-task-row__icon {
+  margin-top: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: rgba(121, 242, 206, 0.14);
+  color: var(--a-mint);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.agent-task-row__label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--a-text);
+}
+
+.agent-task-row__detail {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.48;
   color: var(--a-text-muted);
 }
 
 .agent-gate-card {
-  padding: 18px 20px;
+  padding: 15px 18px;
   border-radius: 14px;
   border: 1px solid rgba(255, 195, 115, 0.45);
   background: rgba(255, 195, 115, 0.08);
 }
 
 .agent-gate-card__title {
-  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--a-amber);
   text-transform: uppercase;
@@ -477,10 +676,18 @@
 }
 
 .agent-gate-card__body {
-  margin: 8px 0 0;
-  font-size: 15px;
-  line-height: 1.58;
+  margin: 7px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
   color: var(--a-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-live-dot--active,
+  .agent-connector__pulse,
+  .agent-pixel-svg--active .agent-pixel-cursor {
+    animation: none;
+  }
 }
 
 /* ==========================================================================
@@ -1173,8 +1380,12 @@
     opacity: 1;
     padding: 18px 20px;
   }
-  .agents-rail {
+  .agents-pipeline {
     grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .agent-connector {
+    display: none;
   }
   .proof-mobile-tabs {
     display: flex;
