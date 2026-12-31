@@ -1,0 +1,116 @@
+{
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "overflow_checks": {
+    "desktop_1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": false
+    },
+    "laptop_1280": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflow": false
+    },
+    "tablet_1024": {
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflow": false
+    },
+    "mobile_390": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": false
+    }
+  },
+  "interactions": {
+    "stickyNavCtaAppearsAfterScroll": true,
+    "step5SwitchedToHuman02b": true,
+    "lightboxOpened": true,
+    "lightboxClosedOnEscape": true,
+    "finaleEchoesEditedHook": true,
+    "finaleCtaSwitchedToTryAnother": true
+  },
+  "image_audit": [
+    {
+      "src": "/showcase/studio-human-02b.webp",
+      "complete": true,
+      "naturalWidth": 1280,
+      "naturalHeight": 800,
+      "ok": true
+    },
+    {
+      "src": "/showcase/studio-motion-workflow.webp",
+      "complete": true,
+      "naturalWidth": 1280,
+      "naturalHeight": 720,
+      "ok": true
+    },
+    {
+      "src": "/showcase/studio-script-editor.webp",
+      "complete": true,
+      "naturalWidth": 1280,
+      "naturalHeight": 800,
+      "ok": true
+    },
+    {
+      "src": "/showcase/studio-human-02b.webp",
+      "complete": true,
+      "naturalWidth": 1280,
+      "naturalHeight": 800,
+      "ok": true
+    },
+    {
+      "src": "/showcase/clip-01-hook.webp",
+      "complete": true,
+      "naturalWidth": 540,
+      "naturalHeight": 960,
+      "ok": true
+    },
+    {
+      "src": "/showcase/clip-02a-sequence.webp",
+      "complete": true,
+      "naturalWidth": 540,
+      "naturalHeight": 960,
+      "ok": true
+    },
+    {
+      "src": "/showcase/clip-03-components.webp",
+      "complete": true,
+      "naturalWidth": 540,
+      "naturalHeight": 960,
+      "ok": true
+    },
+    {
+      "src": "/showcase/clip-04-classification.webp",
+      "complete": true,
+      "naturalWidth": 540,
+      "naturalHeight": 960,
+      "ok": true
+    },
+    {
+      "src": "/showcase/clip-05-cta.webp",
+      "complete": true,
+      "naturalWidth": 540,
+      "naturalHeight": 960,
+      "ok": true
+    }
+  ],
+  "all_images_ok": true,
+  "screenshots": [
+    "d:\\Marketing_Agent\\landing\\docs\\evidence_full\\s01_hero_1440x900.png",
+    "d:\\Marketing_Agent\\landing\\docs\\evidence_full\\s02_story_step2_1440x900.png",
+    "d:\\Marketing_Agent\\landing\\docs\\evidence_full\\s02_story_step5_1440x900.png",
+    "d:\\Marketing_Agent\\landing\\docs\\evidence_full\\lightbox_open_1440x900.png",
+    "d:\\Marketing_Agent\\landing\\docs\\evidence_full\\s03_agents_1440x900.png",
+    "d:\\Marketing_Agent\\landing\\docs\\evidence_full\\s04_demo_1440x900.png",
+    "d:\\Marketing_Agent\\landing\\docs\\evidence_full\\s05_proof_1440x900.png",
+    "d:\\Marketing_Agent\\landing\\docs\\evidence_full\\s05_r004_gallery_1440x900.png",
+    "d:\\Marketing_Agent\\landing\\docs\\evidence_full\\s06_finale_1440x900.png",
+    "d:\\Marketing_Agent\\landing\\docs\\evidence_full\\s01_hero_1280x720.png",
+    "d:\\Marketing_Agent\\landing\\docs\\evidence_full\\s01_hero_390x844.png",
+    "d:\\Marketing_Agent\\landing\\docs\\evidence_full\\s02_story_390x844.png",
+    "d:\\Marketing_Agent\\landing\\docs\\evidence_full\\s05_gallery_390x844.png"
+  ]
+}

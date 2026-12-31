@@ -1,0 +1,64 @@
+{
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "fonts_loaded": {
+    "beVietnam700": true,
+    "beVietnam400": true,
+    "jetbrainsMono": true
+  },
+  "overflow": {
+    "a_1440_static": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": false
+    },
+    "b_1440_static": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": false
+    },
+    "a_1280": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflow": false
+    },
+    "b_1280": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflow": false
+    },
+    "a_390_static": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": false
+    },
+    "b_390_static": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": false
+    }
+  },
+  "reduced_motion_checked": [
+    {
+      "variant": "a",
+      "showsManualPlayButton": true
+    },
+    {
+      "variant": "b",
+      "showsManualPlayButton": true
+    }
+  ],
+  "screenshots": [
+    "d:\\Marketing_Agent\\landing\\docs\\evidence_lp1\\hero_a_1440x900_static.png",
+    "d:\\Marketing_Agent\\landing\\docs\\evidence_lp1\\hero_a_1440x900_after_interaction.png",
+    "d:\\Marketing_Agent\\landing\\docs\\evidence_lp1\\hero_b_1440x900_static.png",
+    "d:\\Marketing_Agent\\landing\\docs\\evidence_lp1\\hero_b_1440x900_after_interaction.png",
+    "d:\\Marketing_Agent\\landing\\docs\\evidence_lp1\\hero_a_1280x720.png",
+    "d:\\Marketing_Agent\\landing\\docs\\evidence_lp1\\hero_b_1280x720.png",
+    "d:\\Marketing_Agent\\landing\\docs\\evidence_lp1\\hero_a_390x844_static.png",
+    "d:\\Marketing_Agent\\landing\\docs\\evidence_lp1\\hero_a_390x844_after_interaction.png",
+    "d:\\Marketing_Agent\\landing\\docs\\evidence_lp1\\hero_b_390x844_static.png",
+    "d:\\Marketing_Agent\\landing\\docs\\evidence_lp1\\hero_b_390x844_after_interaction.png"
+  ]
+}

@@ -1,0 +1,149 @@
+:root {
+  /* Direction A · Dark Cutting Room tokens (Section 4) */
+  --a-bg: #0b0d0e;
+  --a-surface: #15191a;
+  --a-surface-raised: #1c2224;
+  --a-border: #32393a;
+  --a-border-strong: #495456;
+  --a-text: #f5f4ee;
+  --a-text-muted: #b5bec0;
+  --a-mint: #79f2ce;
+  --a-on-mint: #09251e;
+  --a-amber: #ffc373;
+  --a-sky: #92bfff;
+
+  /* Direction B · Editorial Motion Broadsheet tokens */
+  --b-paper: #f3f1ea;
+  --b-paper-card: #faf8f2;
+  --b-paper-muted: #e6e2d6;
+  --b-ink: #111314;
+  --b-ink-muted: #4f5759;
+  --b-rule: #ccc7b8;
+  --b-emerald: #0c785c;
+  --b-on-emerald: #f5f4ee;
+  --b-studio: #0e1113;
+
+  --font-display: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--a-bg);
+  color: var(--a-text);
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--a-mint);
+  color: var(--a-on-mint);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 16px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--a-mint);
+  outline-offset: 2px;
+}
+
+.theme-b :focus-visible {
+  outline-color: var(--b-emerald);
+}
+
+/* Shared LP1 Review Switcher Bar (hidden when ?clean=1 for unobstructed captures) */
+.lp1-review-bar {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: calc(100vw - 24px);
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(121, 242, 206, 0.35);
+  background: rgba(11, 13, 14, 0.92);
+  color: #f5f4ee;
+  backdrop-filter: blur(10px);
+  font-size: 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+.lp1-review-bar__label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #79f2ce;
+  padding: 0 6px;
+}
+
+.lp1-review-btn {
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #32393a;
+  background: #15191a;
+  color: #b5bec0;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 150ms var(--ease-out), color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out);
+}
+
+.lp1-review-btn:hover {
+  color: #f5f4ee;
+  border-color: #6b7678;
+}
+
+.lp1-review-btn[aria-pressed='true'] {
+  background: #79f2ce;
+  border-color: #79f2ce;
+  color: #09251e;
+  font-weight: 600;
+}
